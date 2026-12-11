@@ -1,8 +1,8 @@
 export const navLinks = ["Home", "Portfolio", "Services", "About", "Contact"];
 
 // Add your files inside public/images, then use paths like:
-// image: "/images/wedding.jpg"
-// video: "/images/brand-film.mp4"
+// image: "/photography_website/images/wedding.jpg"
+// video: "/photography_website/images/brand-film.mp4"
 /**
  * @typedef {Object} WorkItem
  * @property {string} className
@@ -22,7 +22,7 @@ export const allWorkItems = [
     icon: "camera",
     category: "PHOTOGRAPHY",
     name: "Wedding - Chennai",
-    image: "/images/wedding.jpg"
+    image: "/photography_website/images/wedding.jpg"
 
   },
   {
@@ -31,7 +31,7 @@ export const allWorkItems = [
     icon: "movie",
     category: "FILM",
     name: "Brand film",
-    video: "/videos/brand-film.mp4"
+    video: "/photography_website/videos/brand-film.mp4"
   },
   {
     className: "mg3",
@@ -39,7 +39,7 @@ export const allWorkItems = [
     icon: "billboard",
     category: "OUTDOOR",
     name: "Hoarding",
-    image: "/images/Hoarding.png"
+    image: "/photography_website/images/Hoarding.png"
 
   },
   {
@@ -48,7 +48,7 @@ export const allWorkItems = [
     icon: "growth",
     category: "DIGITAL",
     name: "Meta ads",
-    image: "/images/ads.png"
+    image: "/photography_website/images/ads.png"
 
   },
   {
@@ -57,7 +57,7 @@ export const allWorkItems = [
     icon: "aperture",
     category: "PHOTOGRAPHY",
     name: "Product shoot",
-    image: "/images/product.jpg"
+    image: "/photography_website/images/product.jpg"
   },
   {
     className: "mg6",
@@ -65,7 +65,7 @@ export const allWorkItems = [
     icon: "tv",
     category: "FILM",
     name: "Documentary",
-    video: "/videos/Documentary-film.mp4"
+    video: "/photography_website/videos/Documentary-film.mp4"
   },
   {
     className: "mg1",
@@ -73,7 +73,7 @@ export const allWorkItems = [
     icon: "heart",
     category: "PHOTOGRAPHY",
     name: "Engagement - Erode",
-    image: "/images/Engagement.jpg"
+    image: "/photography_website/images/Engagement.jpg"
   },
   {
     className: "mg2",
@@ -81,7 +81,7 @@ export const allWorkItems = [
     icon: "play",
     category: "FILM",
     name: "Cafe launch reel",
-    video: "/videos/Cafe-film.mp4"
+    video: "/photography_website/videos/Cafe-film.mp4"
   },
   {
     className: "mg3",
@@ -89,7 +89,7 @@ export const allWorkItems = [
     icon: "billboard",
     category: "OUTDOOR",
     name: "Bus shelter campaign",
-    image: "/images/Bus-shelter.png"
+    image: "/photography_website/images/Bus-shelter.png"
   },
   {
     className: "mg4",
@@ -97,7 +97,7 @@ export const allWorkItems = [
     icon: "growth",
     category: "DIGITAL",
     name: "Festival ad campaign",
-    image: "/images/Festival.png"
+    image: "/photography_website/images/Festival.png"
   },
   {
     className: "mg5",
@@ -105,7 +105,7 @@ export const allWorkItems = [
     icon: "aperture",
     category: "PHOTOGRAPHY",
     name: "Fashion editorial",
-    image:"/images/Fashion.jpg"
+    image:"/photography_website/images/Fashion.jpg"
   },
   {
     className: "mg6",
@@ -113,7 +113,7 @@ export const allWorkItems = [
     icon: "tv",
     category: "FILM",
     name: "Real estate walkthrough",
-    video:"/videos/walkthrough.mp4"
+    video:"/photography_website/videos/walkthrough.mp4"
   },
   {
     className: "mg2",
@@ -121,7 +121,7 @@ export const allWorkItems = [
     icon: "growth",
     category: "DIGITAL",
     name: "SEO content sprint",
-    image:"/images/SEO.png"
+    image:"/photography_website/images/SEO.png"
   },
   {
     className: "mg3",
@@ -129,7 +129,7 @@ export const allWorkItems = [
     icon: "camera",
     category: "PHOTOGRAPHY",
     name: "Temple event coverage",
-    image:"/images/Temple.jpg"
+    image:"/photography_website/images/Temple.jpg"
   },
 ];
 
@@ -148,8 +148,8 @@ export const services = [
     chipStyle: "gold",
     intro: "Clean, emotional photography for people, brands, products, and events.",
     provides: ["Wedding photography", "Engagement shoots", "Portrait sessions", "Product photography", "Temple and event coverage"],
-    images: ["/images/wedding.jpg", "/images/Engagement.jpg", "/images/product.jpg"],
-    videos: ["/videos/brand-film.mp4", "/videos/Documentary-film.mp4"],
+    images: ["/photography_website/images/wedding.jpg", "/photography_website/images/Engagement.jpg", "/photography_website/images/product.jpg"],
+    videos: ["/photography_website/videos/brand-film.mp4", "/photography_website/videos/Documentary-film.mp4"],
   },
   {
     slug: "film-production",
@@ -161,8 +161,8 @@ export const services = [
     chipStyle: "violet",
     intro: "Cinematic video production for brands, launches, campaigns, and stories.",
     provides: ["Brand films", "Ad films", "Instagram reels", "Documentary videos", "Cafe and launch films"],
-    images: ["/images/Fashion.jpg", "/images/product.jpg", "/images/wedding.jpg"],
-    videos: ["/videos/brand-film.mp4", "/videos/Cafe-film.mp4", "/videos/Documentary-film.mp4"],
+    images: ["/photography_website/images/Fashion.jpg", "/photography_website/images/product.jpg", "/photography_website/images/wedding.jpg"],
+    videos: ["/photography_website/videos/brand-film.mp4", "/photography_website/videos/Cafe-film.mp4", "/photography_website/videos/Documentary-film.mp4"],
   },
   {
     slug: "outdoor-advertising",
@@ -174,8 +174,8 @@ export const services = [
     chipStyle: "green",
     intro: "High-visibility outdoor creatives designed for roads, streets, and public spaces.",
     provides: ["Hoarding design", "Bus shelter ads", "Flex banners", "Vehicle branding", "Outdoor campaign planning"],
-    images: ["/images/Hoarding.png", "/images/Bus-shelter.png", "/images/Festival.png"],
-    videos: ["/videos/walkthrough.mp4"],
+    images: ["/photography_website/images/Hoarding.png", "/photography_website/images/Bus-shelter.png", "/photography_website/images/Festival.png"],
+    videos: ["/photography_website/videos/walkthrough.mp4"],
   },
   {
     slug: "digital-marketing",
@@ -187,8 +187,8 @@ export const services = [
     chipStyle: "blue",
     intro: "Digital campaigns that combine creative content with practical growth strategy.",
     provides: ["Meta ads", "SEO content", "Social media creatives", "Festival campaigns", "Performance campaign assets"],
-    images: ["/images/ads.png", "/images/SEO.png", "/images/Festival.png"],
-    videos: ["/videos/brand-film.mp4", "/videos/Documentary-film.mp4"],
+    images: ["/photography_website/images/ads.png", "/photography_website/images/SEO.png", "/photography_website/images/Festival.png"],
+    videos: ["/photography_website/videos/brand-film.mp4", "/photography_website/videos/Documentary-film.mp4"],
   },
 ];
 
