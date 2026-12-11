@@ -36,7 +36,7 @@ const { service } = Astro.props;
             <div class="sec-eyebrow">{service.chip}</div>
             <h1 class="sec-h2">{service.name}</h1>
           </div>
-          <a class="see-all" href="/#services"><Icon name="arrow" size={13} /> Back services</a>
+          <a class="see-all" href="/photography_website/#services"><Icon name="arrow" size={13} /> Back services</a>
         </div>
 
         <article class="service-panel">
@@ -51,7 +51,7 @@ const { service } = Astro.props;
                 </div>
               ))}
             </div>
-            <a class="btn-dark service-page-btn" href="/#contact">BOOK THIS SERVICE</a>
+            <a class="btn-dark service-page-btn" href="/photography_website/#contact">BOOK THIS SERVICE</a>
           </div>
           <div class="service-gallery">
             {service.slug === "film-production" ? (
