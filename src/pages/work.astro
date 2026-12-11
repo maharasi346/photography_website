@@ -1,0 +1,95 @@
+---
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import ImageLightbox from "../components/ImageLightbox.astro";
+import Nav from "../components/Nav.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { allWorkItems, workFilters } from "../data/siteContent";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta
+      name="description"
+      content="Explore all Shutter & Soul photography, film, outdoor advertising, and digital marketing work."
+    />
+    <title>All Work | Shutter & Soul</title>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <section class="work-page">
+        <div class="work-head">
+          <div>
+            <div class="sec-eyebrow">ALL WORK</div>
+            <h1 class="sec-h2">Every project in <em>one place</em></h1>
+          </div>
+          <a class="see-all" href="/#portfolio"><Icon name="arrow" size={13} /> Back home</a>
+        </div>
+
+        <div class="work-filters" aria-label="Filter portfolio work">
+          {workFilters.map((filter) => (
+            <button class:list={["work-filter", filter === "ALL" && "active"]} type="button" data-filter={filter}>
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        <div class="work-grid" data-work-grid>
+          {allWorkItems.map((item) => (
+            <article
+              class="work-card"
+              style={`background:${item.gradient}`}
+              data-category={item.category}
+              data-lightbox-src={item.image || item.video}
+              data-lightbox-type={item.video ? "video" : "image"}
+              data-lightbox-title={item.name}
+              tabindex={item.image || item.video ? "0" : undefined}
+              role={item.image || item.video ? "button" : undefined}
+              aria-label={item.image || item.video ? `Open ${item.name} preview` : undefined}
+            >
+              {item.video ? (
+                <video class="work-card-media" src={item.video} autoplay muted loop playsinline aria-label={item.name}></video>
+              ) : item.image ? (
+                <img class="work-card-media" src={item.image} alt={item.name} loading="lazy" />
+              ) : (
+                <div class="work-card-icon"><Icon name={item.icon} size={44} /></div>
+              )}
+              <div class="work-card-info">
+                <div class="mg-cat">{item.category}</div>
+                <div class="mg-name">{item.name}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+    <ImageLightbox />
+    <WhatsAppButton />
+    <Footer />
+    <script>
+      const filterButtons = document.querySelectorAll("[data-filter]");
+      const workCards = document.querySelectorAll("[data-category]");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.getAttribute("data-filter");
+
+          filterButtons.forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+
+          workCards.forEach((card) => {
+            const isVisible = filter === "ALL" || card.getAttribute("data-category") === filter;
+            card.toggleAttribute("hidden", !isVisible);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+---
+import Icon from "./Icon.astro";
+import { galleryItems } from "../data/siteContent";
+---
+
+<section class="mosaic reveal" id="portfolio">
+  <div class="sec-head">
+    <div>
+      <div class="sec-eyebrow">PORTFOLIO</div>
+      <h2 class="sec-h2">Moments we've <em>captured</em></h2>
+    </div>
+    <a class="see-all" href="/work">View all work <Icon name="arrow" size={13} /></a>
+  </div>
+  <div class="mosaic-grid">
+    {galleryItems.map((item, index) => (
+      <article
+        class:list={["mg", item.className]}
+        style={`background:${item.gradient}; --entry-delay:${index * 0.08}s;`}
+        data-lightbox-src={item.image || item.video}
+        data-lightbox-type={item.video ? "video" : "image"}
+        data-lightbox-title={item.name}
+        tabindex={item.image || item.video ? "0" : undefined}
+        role={item.image || item.video ? "button" : undefined}
+        aria-label={item.image || item.video ? `Open ${item.name} preview` : undefined}
+      >
+        <div class="mg-img">
+          {item.video ? (
+            <video class="mg-media" src={item.video} autoplay muted loop playsinline aria-label={item.name}></video>
+          ) : item.image ? (
+            <img class="mg-media" src={item.image} alt={item.name} loading="lazy" />
+          ) : (
+            <Icon name={item.icon} size={44} />
+          )}
+        </div>
+        <div class="mg-info">
+          <div class="mg-info-inner">
+            <div class="mg-cat">{item.category}</div>
+            <div class="mg-name">{item.name}</div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

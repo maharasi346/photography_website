@@ -1,0 +1,150 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section class="contact reveal" id="contact">
+  <div class="cbox">
+    <div class="cleft">
+      <div>
+        <h2 class="cleft-h">Let's create something beautiful together</h2>
+        <p class="cleft-p">
+          Tell us about your project. We'll reply within 24 hours with ideas &
+          a free quote.
+        </p>
+        <div class="cleft-item"><Icon name="phone" size={15} /><span>+91 98765 43210</span></div>
+        <div class="cleft-item"><Icon name="mail" size={15} /><span>hello@shutterandsoul.in</span></div>
+        <div class="cleft-item"><Icon name="map" size={15} /><span>Tamil Nadu, India</span></div>
+        <div class="cleft-item"><Icon name="whatsapp" size={15} /><span>WhatsApp us anytime</span></div>
+      </div>
+    </div>
+    <form class="cright" id="contactForm">
+      <div class="form-head">
+        <div class="form-eyebrow">Contact form</div>
+        <h3 class="form-title">Book your session or project</h3>
+        <p class="form-copy">Share a few details below and we’ll follow up with a custom quote within 24 hours.</p>
+      </div>
+      <div id="successMessage" class="success-message" style="display:none; padding: 12px; background: #4CAF50; color: white; border-radius: 4px; margin-bottom: 16px; text-align: center;">
+        ✓ Message sent successfully! We'll reply within 24 hours.
+      </div>
+      <div class="frow">
+        <div style="flex: 1;">
+          <input 
+            class="finp" 
+            id="nameInput"
+            placeholder="Your name" 
+            aria-label="Your name"
+            type="text"
+          />
+          <div id="nameError" style="display:none; color: #d32f2f; font-size: 12px; margin-top: 4px;">Only letters allowed</div>
+        </div>
+        <div style="flex: 1;">
+          <input 
+            class="finp" 
+            id="phoneInput"
+            placeholder="Phone / WhatsApp" 
+            aria-label="Phone or WhatsApp"
+            type="tel"
+            maxlength="10"
+          />
+          <div id="phoneError" style="display:none; color: #d32f2f; font-size: 12px; margin-top: 4px;">10 digits required</div>
+        </div>
+      </div>
+      <select class="finp muted" id="serviceSelect" aria-label="Service needed">
+        <option value="" disabled selected>Service needed</option>
+        <option>Photography</option>
+        <option>Film production</option>
+        <option>Outdoor advertising</option>
+        <option>Digital marketing</option>
+      </select>
+      <textarea class="finp" id="projectInput" rows="3" placeholder="Tell us about your shoot or project..." aria-label="Project details"></textarea>
+      <button class="fsub" id="submitBtn" type="submit">SEND MESSAGE <Icon name="arrow" size={13} /></button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const nameInput = document.getElementById('nameInput');
+  const phoneInput = document.getElementById('phoneInput');
+  const serviceSelect = document.getElementById('serviceSelect');
+  const projectInput = document.getElementById('projectInput');
+  const nameError = document.getElementById('nameError');
+  const phoneError = document.getElementById('phoneError');
+  const successMessage = document.getElementById('successMessage');
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Name validation - only letters and spaces
+  nameInput.addEventListener('input', function(e) {
+    const value = e.target.value;
+    const isValid = /^[a-zA-Z\s]*$/.test(value);
+    
+    if (value && !isValid) {
+      nameError.style.display = 'block';
+      nameInput.style.borderColor = '#d32f2f';
+    } else {
+      nameError.style.display = 'none';
+      nameInput.style.borderColor = '';
+    }
+  });
+
+  // Phone validation - only 10 digits
+  phoneInput.addEventListener('input', function(e) {
+    const value = e.target.value.replace(/\D/g, '');
+    e.target.value = value;
+    
+    if (value.length === 10) {
+      phoneError.style.display = 'none';
+      phoneInput.style.borderColor = '';
+    } else if (value.length > 0) {
+      phoneError.style.display = 'block';
+      phoneInput.style.borderColor = '#d32f2f';
+    } else {
+      phoneError.style.display = 'none';
+      phoneInput.style.borderColor = '';
+    }
+  });
+
+  // Form submission
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const nameValue = nameInput.value.trim();
+    const phoneValue = phoneInput.value.trim();
+    const serviceValue = serviceSelect.value;
+    const projectValue = projectInput.value.trim();
+
+    // Validate all fields
+    let isFormValid = true;
+
+    if (!nameValue) {
+      nameError.textContent = 'Name is required';
+      nameError.style.display = 'block';
+      isFormValid = false;
+    }
+
+    if (phoneValue.length !== 10) {
+      phoneError.textContent = '10 digits required';
+      phoneError.style.display = 'block';
+      isFormValid = false;
+    }
+
+    if (!serviceValue) {
+      isFormValid = false;
+    }
+
+    if (!projectValue) {
+      isFormValid = false;
+    }
+
+    if (isFormValid) {
+      // Form is valid - show success message
+      successMessage.style.display = 'block';
+      
+      // Reset form after 2 seconds
+      setTimeout(() => {
+        contactForm.reset();
+        successMessage.style.display = 'none';
+      }, 3000);
+    }
+  });
+</script>

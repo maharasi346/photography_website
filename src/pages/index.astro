@@ -1,0 +1,47 @@
+---
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import FilmStrip from "../components/FilmStrip.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import ImageLightbox from "../components/ImageLightbox.astro";
+import Nav from "../components/Nav.astro";
+import Portfolio from "../components/Portfolio.astro";
+import Services from "../components/Services.astro";
+import Testimonials from "../components/Testimonials.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import "../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta
+      name="description"
+      content="Shutter & Soul is a colorful Tamil Nadu photography, film, outdoor advertising, and digital marketing studio."
+    />
+    <title>Shutter & Soul | Photography Studio</title>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <Hero />
+      <FilmStrip />
+      <Portfolio />
+      <Services />
+      <About />
+      <Testimonials />
+      <Contact />
+    </main>
+    <ImageLightbox />
+    <WhatsAppButton />
+    <Footer />
+    <script>
+      import "../scripts/reveal.js";
+    </script>
+  </body>
+</html>

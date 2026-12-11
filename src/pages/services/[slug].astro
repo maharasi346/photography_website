@@ -1,0 +1,109 @@
+---
+import Footer from "../../components/Footer.astro";
+import Icon from "../../components/Icon.astro";
+import ImageLightbox from "../../components/ImageLightbox.astro";
+import Nav from "../../components/Nav.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { services } from "../../data/siteContent";
+import "../../styles/global.css";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={`${service.name} services from Shutter & Soul.`} />
+    <title>{service.name} | Shutter & Soul</title>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <section class="service-page">
+        <div class="work-head">
+          <div>
+            <div class="sec-eyebrow">{service.chip}</div>
+            <h1 class="sec-h2">{service.name}</h1>
+          </div>
+          <a class="see-all" href="/#services"><Icon name="arrow" size={13} /> Back services</a>
+        </div>
+
+        <article class="service-panel">
+          <div class="service-panel-copy">
+            <h2 class="service-panel-title">What we provide</h2>
+            <p class="service-panel-intro">{service.intro}</p>
+            <div class="service-provides">
+              {service.provides.map((item) => (
+                <div class="service-provide">
+                  <span class="service-provide-dot" style={`background:${service.color}`}></span>
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+            <a class="btn-dark service-page-btn" href="/#contact">BOOK THIS SERVICE</a>
+          </div>
+          <div class="service-gallery">
+            {service.slug === "film-production" ? (
+              service.videos?.map((video, videoIndex) => (
+                <video
+                  class:list={["service-gallery-img", videoIndex === 0 && "large"]}
+                  src={video}
+                  controls
+                  playsinline
+                  data-lightbox-src={video}
+                  data-lightbox-title={`${service.name} video ${videoIndex + 1}`}
+                  data-lightbox-type="video"
+                  tabindex="0"
+                  role="button"
+                />
+              ))
+            ) : (
+              <>
+                {service.images?.map((image, imageIndex) => (
+                  <img
+                    class:list={["service-gallery-img", imageIndex === 0 && "large"]}
+                    src={image}
+                    alt={`${service.name} sample ${imageIndex + 1}`}
+                    data-lightbox-src={image}
+                    data-lightbox-title={`${service.name} sample ${imageIndex + 1}`}
+                    data-lightbox-type="image"
+                    tabindex="0"
+                    role="button"
+                    loading={imageIndex === 0 ? "eager" : "lazy"}
+                  />
+                ))}
+                {service.videos?.map((video, videoIndex) => (
+                  <video
+                    class:list={["service-gallery-img", service.images?.length === 0 && videoIndex === 0 && "large"]}
+                    src={video}
+                    controls
+                    playsinline
+                    data-lightbox-src={video}
+                    data-lightbox-title={`${service.name} video ${videoIndex + 1}`}
+                    data-lightbox-type="video"
+                    tabindex="0"
+                    role="button"
+                  />
+                ))}
+              </>
+            )}
+          </div>
+        </article>
+      </section>
+    </main>
+    <ImageLightbox />
+    <WhatsAppButton />
+    <Footer />
+  </body>
+</html>

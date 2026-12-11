@@ -1,0 +1,31 @@
+---
+const icons: Record<string, string> = {
+  aperture: "◉",
+  arrow: "→",
+  billboard: "▣",
+  camera: "◎",
+  growth: "↗",
+  heart: "♡",
+  mail: "✉",
+  map: "⌖",
+  movie: "▶",
+  phone: "☎",
+  play: "▶",
+  star: "★",
+  sun: "☼",
+  tv: "▤",
+  whatsapp: "☏",
+} as const;
+
+interface Props {
+  name?: string;
+  size?: number;
+  class?: string;
+}
+
+const { name = "camera", size = 36, class: className = "" } = Astro.props;
+---
+
+<span class:list={["icon", className]} style={`--icon-size:${size}px`} aria-hidden="true">
+  {icons[name] ?? icons.camera}
+</span>

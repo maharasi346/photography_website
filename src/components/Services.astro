@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+import { services } from "../data/siteContent";
+---
+
+<section class="services reveal" id="services">
+  <div class="svc-left">
+    <div class="svc-left-eyebrow">WHAT WE DO</div>
+    <h2 class="svc-left-h">Our<br /><em>craft</em> &<br />services</h2>
+    <p class="svc-left-p">
+      Four powerful services, one passionate team - we cover every visual need
+      of your brand.
+    </p>
+  </div>
+  <div class="svc-right">
+    {services.map((service) => (
+      <a class="svc-item" href={`/services/${service.slug}`}>
+        <div class="svc-item-left">
+          <div class="svc-num">{service.number}</div>
+          <div class="svc-dot" style={`background:${service.color}`}></div>
+          <div>
+            <h3 class="svc-name">{service.name}</h3>
+            <div class="svc-desc">{service.description}</div>
+          </div>
+        </div>
+        <div class="svc-meta">
+          <div class:list={["svc-chip", service.chipStyle]}>{service.chip}</div>
+          <div class="svc-arr"><Icon name="arrow" size={16} /></div>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

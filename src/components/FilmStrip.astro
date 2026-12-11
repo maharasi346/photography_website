@@ -1,0 +1,14 @@
+---
+import Icon from "./Icon.astro";
+import { filmFrames } from "../data/siteContent";
+---
+
+<div class="filmstrip" aria-hidden="true">
+  <div class="filmstrip-inner">
+    {filmFrames.map(([color, icon]) => (
+      <div class="fframe" style={`background:${color}`}>
+        <Icon name={icon} size={22} />
+      </div>
+    ))}
+  </div>
+</div>

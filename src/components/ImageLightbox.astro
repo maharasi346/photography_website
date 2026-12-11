@@ -1,0 +1,76 @@
+<div class="image-lightbox" data-image-lightbox hidden>
+  <button class="image-lightbox-close" type="button" aria-label="Close media preview">x</button>
+  <figure class="image-lightbox-frame">
+    <img class="image-lightbox-img" src="" alt="" data-lightbox-image />
+    <video class="image-lightbox-img" src="" controls playsinline data-lightbox-video hidden></video>
+    <figcaption class="image-lightbox-caption" data-lightbox-caption></figcaption>
+  </figure>
+</div>
+
+<script>
+  const lightbox = document.querySelector("[data-image-lightbox]");
+  const lightboxImage = document.querySelector("[data-lightbox-image]");
+  const lightboxVideo = document.querySelector("[data-lightbox-video]");
+  const lightboxCaption = document.querySelector("[data-lightbox-caption]");
+  const closeLightbox = document.querySelector(".image-lightbox-close");
+  const imageTriggers = document.querySelectorAll("[data-lightbox-src]");
+
+  const openPreview = (trigger) => {
+    const src = trigger.getAttribute("data-lightbox-src");
+    const title = trigger.getAttribute("data-lightbox-title") || "Portfolio media";
+    const type = trigger.getAttribute("data-lightbox-type") || "image";
+
+    if (!src || !lightbox || !lightboxImage || !lightboxVideo || !lightboxCaption) return;
+
+    if (type === "video") {
+      lightboxImage.setAttribute("src", "");
+      lightboxImage.setAttribute("hidden", "");
+      lightboxVideo.removeAttribute("hidden");
+      lightboxVideo.setAttribute("src", src);
+      lightboxVideo.setAttribute("aria-label", title);
+      lightboxVideo.play();
+    } else {
+      lightboxVideo.pause();
+      lightboxVideo.setAttribute("src", "");
+      lightboxVideo.setAttribute("hidden", "");
+      lightboxImage.removeAttribute("hidden");
+      lightboxImage.setAttribute("src", src);
+      lightboxImage.setAttribute("alt", title);
+    }
+
+    lightboxCaption.textContent = title;
+    lightbox.removeAttribute("hidden");
+    document.body.classList.add("lightbox-open");
+    closeLightbox?.focus();
+  };
+
+  const closePreview = () => {
+    if (!lightbox || !lightboxImage || !lightboxVideo) return;
+
+    lightbox.setAttribute("hidden", "");
+    lightboxImage.setAttribute("src", "");
+    lightboxVideo.pause();
+    lightboxVideo.setAttribute("src", "");
+    document.body.classList.remove("lightbox-open");
+  };
+
+  imageTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => openPreview(trigger));
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPreview(trigger);
+      }
+    });
+  });
+
+  closeLightbox?.addEventListener("click", closePreview);
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closePreview();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lightbox && !lightbox.hasAttribute("hidden")) {
+      closePreview();
+    }
+  });
+</script>
