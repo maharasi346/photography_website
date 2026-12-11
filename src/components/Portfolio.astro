@@ -25,7 +25,7 @@ import { galleryItems } from "../data/siteContent";
       >
         <div class="mg-img">
           {item.video ? (
-            <video class="mg-media" src={item.video} autoplay muted loop playsinline aria-label={item.name}></video>
+            <video class="mg-media" src={item.video} autoplay muted loop preload="metadata" playsinline aria-label={item.name}></video>
           ) : item.image ? (
             <img class="mg-media" src={item.image} alt={item.name} loading="lazy" />
           ) : (
