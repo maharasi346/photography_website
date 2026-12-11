@@ -7,7 +7,9 @@ const astroPrerenderEntry = fileURLToPath(
 );
 
 // https://astro.build/config
-export default defineConfig({`r`n  site: 'https://maharasi346.github.io',`r`n  base: '/photography_website',
+export default defineConfig({
+  site: 'https://maharasi346.github.io',
+  base: '/photography_website',
   vite: {
     resolve: {
       alias: {
